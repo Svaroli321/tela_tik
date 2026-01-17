@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gire e Ganhe - Oferta Especial</title>
+  <meta name="description" content="Gire a roleta e ganhe descontos exclusivos na sua primeira compra!">
+  
+  <!-- UTMify Pixel -->
+  <script>
+    window.pixelId = "696681315d30e94d347bfae8";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script><script async="" defer="" src="js/pixel.js"></script>
+  
+  <!-- UTMify UTMs Tracker -->
+  <script src="js/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+  
+  <!-- UTM Persistence -->
+  <script src="js/utm-persistence.js"></script>
+  
+  <!-- Preload de imagens críticas -->
+  <link rel="preload" href="assets/images/bg-store.jpg" as="image">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/roleta.css">
+<script defer="" src="js/~flock.js" data-proxy-url="https://ofertas.tlktokpromocional.shop/~api/analytics"></script><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5a3598f7-c1cd-48aa-a512-2a906f90fd5b/id-preview-bd8d4073--32c3fd22-d502-42d8-9f27-16d62970cd3c.lovable.app-1768528565833.png"></head>
+<body>
+  <!-- Fundo com blur -->
+  <div class="overlay"></div>
+  
+  <!-- Container do modal -->
+  <div class="modal-container">
+    <!-- Sparkles decorativos -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    
+    <!-- Logo marca -->
+    <img src="images/popup-brand.png" alt="Chegou" class="brand-logo">
+    
+    <!-- Título principal -->
+    <!-- TROCAR TEXTO AQUI: -->
+    <h1 class="main-title">Gire para desbloquear uma oferta especial</h1>
+    
+    <!-- Container da roleta -->
+    <div class="wheel-container">
+      <!-- Ponteiro -->
+      <div class="wheel-pointer"></div>
+      
+      <!-- Roleta -->
+      <div class="wheel" id="wheel">
+        <!-- As fatias são renderizadas via CSS/SVG -->
+        <!-- Valores fictícios (o resultado sempre será 50% OFF) -->
+        <svg viewBox="0 0 200 200" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+          <!-- Fatia 1: R$ 3,50 -->
+          <path d="M100,100 L100,0 A100,100 0 0,1 186.6,50 Z" fill="#F5E6C8" stroke="#D4C4A8" stroke-width="1"></path>
+          <!-- Fatia 2: 50% OFF (prêmio) -->
+          <path d="M100,100 L186.6,50 A100,100 0 0,1 186.6,150 Z" fill="#FFE4B5" stroke="#D4C4A8" stroke-width="1"></path>
+          <!-- Fatia 3: R$ 17,50 -->
+          <path d="M100,100 L186.6,150 A100,100 0 0,1 100,200 Z" fill="#F5E6C8" stroke="#D4C4A8" stroke-width="1"></path>
+          <!-- Fatia 4: R$ 10,50 -->
+          <path d="M100,100 L100,200 A100,100 0 0,1 13.4,150 Z" fill="#FFE4B5" stroke="#D4C4A8" stroke-width="1"></path>
+          <!-- Fatia 5: R$ 35,00 -->
+          <path d="M100,100 L13.4,150 A100,100 0 0,1 13.4,50 Z" fill="#F5E6C8" stroke="#D4C4A8" stroke-width="1"></path>
+          <!-- Fatia 6: R$ 7,00 -->
+          <path d="M100,100 L13.4,50 A100,100 0 0,1 100,0 Z" fill="#FFE4B5" stroke="#D4C4A8" stroke-width="1"></path>
+          
+          <!-- Textos das fatias -->
+          <text x="130" y="40" font-size="10" font-weight="bold" fill="#333" transform="rotate(30, 130, 40)">R$ 3,50</text>
+          <text x="155" y="85" font-size="10" font-weight="bold" fill="#333" transform="rotate(90, 155, 85)">50%</text>
+          <text x="165" y="95" font-size="8" fill="#333" transform="rotate(90, 165, 95)">OFF</text>
+          <text x="145" y="150" font-size="9" font-weight="bold" fill="#333" transform="rotate(150, 145, 150)">R$ 17,50</text>
+          <text x="80" y="175" font-size="9" font-weight="bold" fill="#333" transform="rotate(210, 80, 175)">R$ 10,50</text>
+          <text x="35" y="130" font-size="9" font-weight="bold" fill="#333" transform="rotate(270, 35, 130)">R$ 35,00</text>
+          <text x="55" y="55" font-size="10" font-weight="bold" fill="#333" transform="rotate(330, 55, 55)">R$ 7,00</text>
+        </svg>
+        
+        <!-- Centro GO -->
+        <div class="wheel-center">GO</div>
+      </div>
+    </div>
+    
+    <!-- Botão Girar -->
+    <!-- TROCAR TEXTO DO BOTÃO AQUI: -->
+    <button class="spin-button" id="spinButton">
+      Girar
+      <span class="hand-icon">👆</span>
+    </button>
+    
+    
+    <!-- Botão fechar -->
+    <button class="close-button" id="closeButton">✕</button>
+  </div>
+  
+  <!-- Container de confete -->
+  <div class="confetti-container" id="confettiContainer"></div>
+  
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/roleta.js"></script>
+
+
+</body></html>

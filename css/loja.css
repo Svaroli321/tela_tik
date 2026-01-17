@@ -1,0 +1,557 @@
+/**
+ * Estilos da página da Loja
+ * Mobile-first (base 390px)
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+
+/* Header simples - estilo app nativo */
+.header {
+  background: #ffffff;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo marca no header */
+.brand-logo {
+  max-width: 140px;
+  height: auto;
+}
+
+/* Faixa de desconto ativo */
+.discount-banner {
+  background: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+}
+
+.discount-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.discount-icon {
+  font-size: 18px;
+}
+
+.discount-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FF2D55;
+}
+
+.discount-subtitle {
+  font-size: 13px;
+  color: #666;
+}
+
+.discount-timer {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FF2D55;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Banner principal */
+.main-banner {
+  margin: 15px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* Grid de produtos */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 15px;
+}
+
+/* Card de produto */
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Card do produto âncora (destaque) */
+.product-card.featured {
+  background: #f7f7f7;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  transform: scale(1.03);
+  grid-column: span 1;
+}
+
+.product-card.featured:hover {
+  transform: scale(1.03) translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Selo de mais vendido */
+.featured-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(135deg, #FF6B00 0%, #FF2D55 100%);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(255, 45, 85, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  animation: pulse-badge 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(255, 45, 85, 0.4);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(255, 45, 85, 0.6);
+  }
+}
+
+.product-image {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  background: #f5f5f5;
+}
+
+.product-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discount-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #FF2D55;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.discount-badge::before {
+  content: '↓';
+  font-size: 10px;
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.product-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+/* Hierarquia de preço melhorada */
+.product-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.current-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FF2D55;
+  line-height: 1.2;
+}
+
+.original-price {
+  font-size: 12px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.savings-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #00B894;
+  margin-top: 2px;
+}
+
+/* Avaliação mais humana */
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: #666;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stars-display {
+  color: #FFB800;
+  font-size: 11px;
+  letter-spacing: -1px;
+}
+
+.rating-number {
+  color: #666;
+  font-size: 11px;
+}
+
+.sold-text {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Badges adicionais */
+.product-badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.badge-off {
+  background: #FFE8EC;
+  color: #FF2D55;
+}
+
+.badge-free-shipping {
+  background: #E8FFF7;
+  color: #00B894;
+}
+
+
+/* Responsivo */
+@media (min-width: 500px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .product-name {
+    font-size: 14px;
+  }
+  
+  .current-price {
+    font-size: 20px;
+  }
+}
+
+/* =============================================
+   MODAL DO CUPOM (OVERLAY)
+   ============================================= */
+
+.coupon-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.coupon-modal-overlay.active {
+  display: flex;
+}
+
+.coupon-modal-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  width: 100%;
+  animation: modalSlideUp 0.4s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo no modal */
+.modal-brand-logo {
+  max-width: 180px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+/* Ícone de desconto no modal */
+.modal-discount-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 50px;
+  background: #E91E63;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Título do modal */
+.modal-header-title {
+  color: #FFD700;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+/* Card do cupom */
+.coupon-card {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.coupon-top {
+  padding: 30px 25px;
+  text-align: center;
+}
+
+/* Logo hero do cupom no modal da loja */
+.coupon-hero-logo {
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.discount-box {
+  background: #FFF0F3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 10px;
+}
+
+.discount-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #FF2D55;
+  margin-bottom: 8px;
+}
+
+.discount-condition {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.discount-terms {
+  font-size: 12px;
+  color: #999;
+}
+
+.first-purchase-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF6B8A 0%, #FF2D55 100%);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.coupon-bottom {
+  background: linear-gradient(135deg, #FF6B8A 0%, #FF2D55 100%);
+  padding: 25px;
+  text-align: center;
+}
+
+.timer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.timer-label {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.timer-box {
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  min-width: 45px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-separator {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-buy-button {
+  width: 100%;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FF2D55;
+  background: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modal-buy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-buy-button:active {
+  transform: translateY(0);
+}
+
+.modal-close-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  margin-top: 25px;
+}
+
+.modal-close-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Sparkles no modal */
+.coupon-modal-container .sparkle {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFD700'%3E%3Cpath d='M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity: 0.9;
+  animation: sparkle 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.coupon-modal-container .sparkle:nth-child(1) { top: 5%; right: 15%; animation-delay: 0s; }
+.coupon-modal-container .sparkle:nth-child(2) { top: 10%; left: 10%; animation-delay: 0.5s; }
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+}
